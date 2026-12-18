@@ -16,8 +16,7 @@
 // Lesser General Public License for more details.
 
 // You should have received a copy of the GNU Lesser General Public
-// License along with this library; if not, write to the Free Software
-// Foundation, Inc., 51 Franklin St, Fifth Floor, Boston, MA  02110-1301  USA
+// License along with this library; if not, see <https://www.gnu.org/licenses/>.
 
 
 // Inverse of a positive definite symmetric matrix times a vector
