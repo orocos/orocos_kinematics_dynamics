@@ -66,10 +66,9 @@ class Path_RoundedComposite : public Path
 		double radius;
 		double eqradius;
 		RotationalInterpolation* orient;
-		// cached from underlying path objects for generating the rounding :
+		// Endpoints of the pending line, used by the next Add() or Finish().
 		Frame F_base_start;
 		Frame F_base_via;
-		//Frame F_base_end;
 		int nrofpoints;
 
 		bool aggregate;
@@ -144,9 +143,7 @@ class Path_RoundedComposite : public Path
 		virtual Twist Acc(double s,double sd,double sdd) const;
 
 		/**
-		 * virtual constructor, constructing by copying.
-		 * In this case it returns the Clone() of the aggregated Path_Composite
-		 * because this is all one ever will need.
+		 * Copies the rounded path, including any pending line segment.
 		 */
 		virtual Path* Clone();
 

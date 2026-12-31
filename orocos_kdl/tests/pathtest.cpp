@@ -1,5 +1,6 @@
 #include "pathtest.hpp"
 #include <frames_io.hpp>
+#include <path_roundedcomposite.hpp>
 #include <rotational_interpolation_sa.hpp>
 #include <utilities/scoped_ptr.hpp>
 #include <sstream>
@@ -72,6 +73,23 @@ static void AssertSamePath(const std::string& message, Path* original, Path* oth
         CPPUNIT_ASSERT_MESSAGE(at.str() + ": Vel", Equal(original->Vel(s, 1.0), other->Vel(s, 1.0)));
         CPPUNIT_ASSERT_MESSAGE(at.str() + ": Acc", Equal(original->Acc(s, 1.0, 1.0), other->Acc(s, 1.0, 1.0)));
     }
+}
+
+void PathTest::TestRoundedCompositeCloneBeforeFinish()
+{
+    Path_RoundedComposite path(0.25, 1.0, new RotationalInterpolation_SingleAxis());
+    path.Add(Frame(Vector(1, 0, 0)));
+    path.Add(Frame(Vector(3, 0, 0)));
+    path.Add(Frame(Rotation::RotZ(0.5), Vector(3, 2, 0)));
+
+    // The corner is already rounded, but the final line is still pending.
+    scoped_ptr<Path> clone(path.Clone());
+    Path_RoundedComposite* rounded = dynamic_cast<Path_RoundedComposite*>(clone.get());
+    CPPUNIT_ASSERT(rounded);
+    rounded->Finish();
+    path.Finish();
+
+    AssertSamePath("Clone before Finish", &path, rounded);
 }
 
 // Clone() used to pass alpha in degrees to a constructor that expects

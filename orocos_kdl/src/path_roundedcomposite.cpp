@@ -196,7 +196,12 @@ Path_RoundedComposite::~Path_RoundedComposite() {
 
 
 Path* Path_RoundedComposite::Clone() {
-	return new Path_RoundedComposite(static_cast<Path_Composite*>(comp->Clone()),radius,eqradius,orient->Clone(), true, nrofpoints);
+	Path_RoundedComposite* clone = new Path_RoundedComposite(
+			static_cast<Path_Composite*>(comp->Clone()), radius, eqradius,
+			orient->Clone(), true, nrofpoints);
+	clone->F_base_start = F_base_start;
+	clone->F_base_via = F_base_via;
+	return clone;
 }
 
 }
