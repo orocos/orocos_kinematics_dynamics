@@ -7,6 +7,7 @@
 class PathTest : public CppUnit::TestFixture
 {
     CPPUNIT_TEST_SUITE(PathTest);
+    CPPUNIT_TEST(TestRoundedCompositeCloneBeforeFinish);
     CPPUNIT_TEST(TestCircleCloneKeepsPathLength);
     CPPUNIT_TEST(TestCircleCloneEqualsOriginal);
     CPPUNIT_TEST(TestCircleCloneEqualsOriginalRotationLimited);
@@ -18,6 +19,7 @@ public:
     void setUp();
     void tearDown();
 
+    void TestRoundedCompositeCloneBeforeFinish();
     void TestCircleCloneKeepsPathLength();
     void TestCircleCloneEqualsOriginal();
     void TestCircleCloneEqualsOriginalRotationLimited();
